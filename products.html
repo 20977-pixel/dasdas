@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Coffee Haven</title>
+  <meta name="description" content="Browse the full Coffee Haven menu: coffee, non-coffee drinks, and fresh bakery items. Search and filter to find your favorite.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="coffee-spinner"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <i class="fa-solid fa-mug-hot"></i>
+        Coffee Haven
+      </a>
+      <nav>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar-menu" id="navbar-menu">
+          <li><a href="index.html" class="navbar-link">Home</a></li>
+          <li><a href="products.html" class="navbar-link">Menu</a></li>
+          <li><a href="cart.html" class="navbar-link navbar-cart-link">Cart <span class="cart-count">0</span></a></li>
+          <li><a href="checkout.html" class="navbar-link">Checkout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Our Menu</h1>
+        <p>Handcrafted coffee, comforting non-coffee drinks, and fresh bakery treats.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Search the menu...">
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Coffee">Coffee</button>
+            <button class="filter-btn" data-category="Non Coffee">Non Coffee</button>
+            <button class="filter-btn" data-category="Bakery">Bakery</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Populated by renderProducts() in script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><i class="fa-solid fa-mug-hot"></i> Coffee Haven</div>
+          <p class="footer-about">A modern coffee shop dedicated to warm hospitality, carefully sourced beans, and fresh bakery treats every day.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li>Mon–Fri: 7:00–20:00</li>
+            <li>Sat–Sun: 8:00–21:00</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fa-solid fa-phone"></i> 02-123-4567</li>
+            <li><i class="fa-solid fa-envelope"></i> hello@coffeehaven.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Coffee Haven. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Haven | Modern Coffee Shop</title>
+  <meta name="description" content="Coffee Haven is a modern coffee shop serving handcrafted espresso, lattes, teas, and fresh bakery items. Order online in minutes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="coffee-spinner"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-logo">
+        <i class="fa-solid fa-mug-hot"></i>
+        Coffee Haven
+      </a>
+      <nav>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar-menu" id="navbar-menu">
+          <li><a href="index.html" class="navbar-link">Home</a></li>
+          <li><a href="products.html" class="navbar-link">Menu</a></li>
+          <li><a href="cart.html" class="navbar-link navbar-cart-link">Cart <span class="cart-count">0</span></a></li>
+          <li><a href="checkout.html" class="navbar-link">Checkout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Modern Coffee Shop</span>
+          <h1 class="hero-title">Crafted coffee for your <span>everyday ritual</span></h1>
+          <p class="hero-subtitle">From rich espresso to delicate matcha, every cup at Coffee Haven is brewed with care using ethically sourced beans and fresh ingredients.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-primary">Order Now</a>
+            <a href="#about" class="btn btn-outline">Our Story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotion Section -->
+    <section class="promo">
+      <div class="container">
+        <div class="promo-text">
+          <h2>Weekday Happy Brew</h2>
+          <p>Get 20% off any handcrafted coffee, Monday to Friday, 2 PM–5 PM. Applied automatically at checkout on eligible orders.</p>
+        </div>
+        <div class="promo-badge">20%<span>OFF</span></div>
+      </div>
+    </section>
+
+    <!-- About / Introduce Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80" alt="Coffee Haven barista preparing coffee">
+        </div>
+        <div class="about-text">
+          <span class="section-eyebrow">About Us</span>
+          <h2 class="section-title">A warm corner for coffee lovers</h2>
+          <p>Coffee Haven started as a small neighborhood counter with one goal: pour honest, high-quality coffee without pretension. Today we roast in small batches and bake fresh every morning, so every visit feels like coming home.</p>
+          <div class="about-stats">
+            <div>
+              <strong>8+</strong>
+              <span>Years Roasting</span>
+            </div>
+            <div>
+              <strong>12</strong>
+              <span>Menu Items</span>
+            </div>
+            <div>
+              <strong>4.9</strong>
+              <span>Average Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Menu -->
+    <section class="popular-menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Fan Favorites</span>
+          <h2 class="section-title">Our Popular Menu</h2>
+          <p class="section-desc">The cups and bites our regulars order again and again.</p>
+        </div>
+        <div class="product-grid" id="popular-menu-grid">
+          <!-- Populated by renderPopularMenu() in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Testimonials</span>
+          <h2 class="section-title">What Our Customers Say</h2>
+        </div>
+        <div class="review-grid">
+          <div class="review-card fade-in">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">The flat white here is the smoothest I've had in the city. It's become part of my morning routine.</p>
+            <div class="review-author">
+              <div class="review-avatar">P</div>
+              <div>
+                <strong>Pim S.</strong>
+                <span>Regular Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card fade-in">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Cozy atmosphere, friendly staff, and the caramel macchiato is dangerously good. Highly recommend.</p>
+            <div class="review-author">
+              <div class="review-avatar">A</div>
+              <div>
+                <strong>Aran K.</strong>
+                <span>Local Guide</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card fade-in">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">The online ordering made it so easy to skip the line. Croissants are always fresh and flaky.</p>
+            <div class="review-author">
+              <div class="review-avatar">N</div>
+              <div>
+                <strong>Nira T.</strong>
+                <span>Weekend Regular</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><i class="fa-solid fa-mug-hot"></i> Coffee Haven</div>
+          <p class="footer-about">A modern coffee shop dedicated to warm hospitality, carefully sourced beans, and fresh bakery treats every day.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li>Mon–Fri: 7:00–20:00</li>
+            <li>Sat–Sun: 8:00–21:00</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fa-solid fa-phone"></i> 02-123-4567</li>
+            <li><i class="fa-solid fa-envelope"></i> hello@coffeehaven.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Coffee Haven. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
